@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fingerprint Art — Resultado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="case-header">
+      <div>
+        <div class="case-eyebrow">Expediente de composición · Fingerprint Art</div>
+        <h1 class="brand">Fingerprint&nbsp;Art</h1>
+      </div>
+      <div class="case-id">
+        FICHA N.° {{ job_id }}<br>
+        MODO: {{ modo|upper }}
+      </div>
+    </div>
+
+    <div class="result-status">Composición generada</div>
+
+    <div class="preview-frame">
+      <img src="/outputs/{{ preview_file }}" alt="Vista previa del mosaico de huellas">
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat">
+        <div class="num">{{ total_huellas }}</div>
+        <div class="label">Huellas</div>
+      </div>
+      <div class="stat">
+        <div class="num">{{ tonos }}</div>
+        <div class="label">Tonos</div>
+      </div>
+      <div class="stat">
+        <div class="num">{{ tamano_mm }}mm</div>
+        <div class="label">Tamaño</div>
+      </div>
+      <div class="stat">
+        <div class="num">{{ horas_estimadas }}h</div>
+        <div class="label">Producción est.</div>
+      </div>
+    </div>
+
+    <div class="download-row">
+      <a class="btn-download primary" href="/outputs/{{ pdf_file }}" download>⬇ Descargar obra (PDF)</a>
+      <a class="btn-download" href="/outputs/{{ guia_file }}" download>⬇ Descargar guía de producción</a>
+    </div>
+
+    <a class="back-link" href="/">← Generar otra composición</a>
+
+    <footer class="note">
+      El PDF de la obra está a tamaño real ({{ tamano_mm }} × {{ tamano_mm }} mm).
+      La guía de producción incluye la cuadrícula numerada, la leyenda de colores y el tiempo estimado.
+    </footer>
+  </div>
+</body>
+</html>

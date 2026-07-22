@@ -1,0 +1,6 @@
+flask
+numpy
+pillow
+opencv-python-headless
+reportlab
+gunicorn

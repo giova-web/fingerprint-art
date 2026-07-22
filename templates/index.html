@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fingerprint Art — Generador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="case-header">
+      <div>
+        <div class="case-eyebrow">Expediente de composición · Fingerprint Art</div>
+        <h1 class="brand">Fingerprint&nbsp;Art</h1>
+      </div>
+      <div class="stamp-mark"><img src="/static/sello.png" alt=""></div>
+    </div>
+
+    <p class="tagline">
+      Convierte una fotografía en una obra compuesta por huellas dactilares.
+      Sube la imagen, define la ficha técnica y genera el mosaico listo para imprimir.
+    </p>
+
+    {% if error %}
+      <div class="error-banner">⚠ {{ error }}</div>
+    {% endif %}
+
+    <form class="card" action="/generar" method="post" enctype="multipart/form-data" id="form-generar">
+      <div class="card-inner">
+
+        <label class="dropzone" id="dropzone" for="foto">
+          <div class="dz-title">📎 Adjuntar fotografía (JPG o PNG)</div>
+          <div class="dz-file" id="dz-file-name">Ningún archivo seleccionado</div>
+        </label>
+        <input type="file" id="foto" name="foto" accept=".jpg,.jpeg,.png" required style="display:none">
+
+        <div class="field-grid">
+
+          <div class="field span-2">
+            <label>Modo de color</label>
+            <div class="radio-row" id="radio-modo">
+              <label class="radio-box checked"><input type="radio" name="modo" value="color" checked>Color</label>
+              <label class="radio-box"><input type="radio" name="modo" value="grayscale">Escala de grises</label>
+              <label class="radio-box"><input type="radio" name="modo" value="bw">Blanco y negro</label>
+            </div>
+          </div>
+
+          <div class="field span-2">
+            <label>Rotación de huellas</label>
+            <div class="radio-row" id="radio-rotacion">
+              <label class="radio-box checked"><input type="radio" name="rotacion" value="flujo" checked>Por flujo de la imagen (recomendado)</label>
+              <label class="radio-box"><input type="radio" name="rotacion" value="aleatoria">Aleatoria</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="grid">Cuadrícula (N × N)</label>
+            <input type="number" id="grid" name="grid" value="45" min="15" max="90">
+            <div class="hint">Más celdas = más detalle, más tiempo de producción.</div>
+          </div>
+
+          <div class="field">
+            <label for="tonos">Número de tonos</label>
+            <input type="number" id="tonos" name="tonos" value="12" min="2" max="24">
+            <div class="hint">Colores/tonos distintos de huella a usar.</div>
+          </div>
+
+          <div class="field span-2">
+            <label for="tamano_mm">Tamaño final del cuadro (mm)</label>
+            <input type="number" id="tamano_mm" name="tamano_mm" value="250" min="50" max="1000">
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn-stamp" id="btn-generar">Generar composición →</button>
+      </div>
+    </form>
+
+    <footer class="note">
+      MOTOR: fingerprint-mosaic-engine v3 · Rotación por campo de orientación (Sobel + promedio de ángulo doble)<br>
+      Proceso 100% determinista — la misma foto y configuración siempre produce el mismo resultado.
+    </footer>
+  </div>
+
+  <script>
+    const input = document.getElementById('foto');
+    const fileName = document.getElementById('dz-file-name');
+    input.addEventListener('change', () => {
+      fileName.textContent = input.files.length ? input.files[0].name : 'Ningún archivo seleccionado';
+    });
+
+    document.querySelectorAll('.radio-row').forEach(row => {
+      row.querySelectorAll('.radio-box').forEach(box => {
+        box.addEventListener('click', () => {
+          row.querySelectorAll('.radio-box').forEach(b => b.classList.remove('checked'));
+          box.classList.add('checked');
+        });
+      });
+    });
+
+    document.getElementById('form-generar').addEventListener('submit', () => {
+      const btn = document.getElementById('btn-generar');
+      btn.textContent = 'Procesando… (puede tardar un minuto)';
+      btn.disabled = true;
+    });
+  </script>
+</body>
+</html>

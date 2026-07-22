@@ -1,0 +1,334 @@
+/* ============================================================
+   Fingerprint Art -- Sistema de diseño
+   Concepto: tarjeta dactilar de expediente forense.
+   Paleta: papel hueso, tinta carbón, sello de tinta rojo.
+   ============================================================ */
+
+:root {
+  --paper:      #EFE7D8;
+  --paper-2:    #E6DCC7;
+  --ink:        #201D18;
+  --ink-soft:   #5B564A;
+  --line:       #C9BFA8;
+  --stamp:      #A23E32;
+  --stamp-dark: #7E2E24;
+  --ok:         #3C6E52;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Inter', -apple-system, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(32,29,24,0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+  min-height: 100vh;
+}
+
+a { color: var(--stamp); }
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ---------- Encabezado tipo expediente ---------- */
+
+.case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 14px;
+  margin-bottom: 6px;
+}
+
+.case-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+h1.brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 40px;
+  letter-spacing: -0.01em;
+  margin: 4px 0 0;
+}
+
+.case-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-align: right;
+  line-height: 1.6;
+}
+
+.tagline {
+  font-family: var(--font-body);
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin: 14px 0 36px;
+  max-width: 46ch;
+}
+
+/* ---------- Sello decorativo ---------- */
+
+.stamp-mark {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  opacity: 0.9;
+  transform: rotate(-9deg);
+  filter: sepia(1) saturate(4) hue-rotate(-28deg) brightness(0.75);
+  mix-blend-mode: multiply;
+  flex-shrink: 0;
+}
+.stamp-mark img { width: 100%; height: 100%; display: block; }
+
+/* ---------- Tarjeta / formulario ---------- */
+
+.card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed var(--line);
+  pointer-events: none;
+}
+
+.card-inner { padding: 28px; }
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 24px;
+  margin-top: 24px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.span-2 { grid-column: 1 / -1; }
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field .hint {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: -2px;
+}
+
+select, input[type="number"] {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  padding: 10px 10px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  appearance: none;
+  border-radius: 0;
+}
+
+select:focus, input:focus, .dropzone:focus-within {
+  outline: 2px solid var(--stamp);
+  outline-offset: 1px;
+}
+
+/* radio group styled as boxes, echoing ten-print card checkboxes */
+.radio-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.radio-box {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  border: 1px solid var(--ink);
+  padding: 8px 12px;
+  cursor: pointer;
+  background: var(--paper);
+  user-select: none;
+}
+.radio-box input { display: none; }
+.radio-box.checked {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Zona de carga de archivo ---------- */
+
+.dropzone {
+  margin-top: 24px;
+  border: 2px dashed var(--ink);
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--paper);
+  transition: background 0.15s ease;
+}
+.dropzone:hover { background: #fff8e9; }
+.dropzone .dz-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.dropzone .dz-file {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--stamp-dark);
+}
+
+/* ---------- Botón sello ---------- */
+
+.btn-stamp {
+  margin-top: 28px;
+  width: 100%;
+  padding: 16px;
+  background: var(--stamp);
+  color: var(--paper);
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+.btn-stamp:hover { background: var(--stamp-dark); }
+.btn-stamp:active { transform: scale(0.98); }
+
+/* ---------- Errores ---------- */
+
+.error-banner {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: #fbe6e2;
+  border: 1px solid var(--stamp);
+  color: var(--stamp-dark);
+  padding: 12px 14px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Página de resultado ---------- */
+
+.result-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ok);
+  margin-bottom: 8px;
+}
+.result-status::before { content: "● "; }
+
+.preview-frame {
+  border: 1px solid var(--ink);
+  padding: 10px;
+  background: var(--paper-2);
+  margin: 20px 0 28px;
+}
+.preview-frame img { width: 100%; display: block; }
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 28px;
+}
+.stat {
+  padding: 14px 10px;
+  border-left: 1px solid var(--line);
+  text-align: center;
+}
+.stat:first-child { border-left: none; }
+.stat .num {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+}
+.stat .label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.download-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-download {
+  flex: 1;
+  min-width: 200px;
+  display: block;
+  text-align: center;
+  padding: 14px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--paper);
+}
+.btn-download:hover { background: var(--ink); color: var(--paper); }
+.btn-download.primary { background: var(--ink); color: var(--paper); }
+.btn-download.primary:hover { background: var(--stamp); border-color: var(--stamp); }
+
+.back-link {
+  display: inline-block;
+  margin-top: 32px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.back-link:hover { color: var(--stamp); }
+
+footer.note {
+  margin-top: 48px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+  .field-grid { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3) { border-left: none; }
+}
