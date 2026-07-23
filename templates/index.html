@@ -3,94 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fingerprint Art — Generador</title>
+  <title data-i18n="page_title_index">Fingerprint Art — Generador</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/i18n.js"></script>
 </head>
 <body>
   <div class="wrap">
 
+    <div class="lang-switch">
+      <button type="button" data-lang-btn="es">ES</button>
+      <button type="button" data-lang-btn="en">EN</button>
+    </div>
+
     <div class="case-header">
       <div>
-        <div class="case-eyebrow">Expediente de composición · Fingerprint Art</div>
+        <div class="case-eyebrow" data-i18n="eyebrow">Expediente de composición · Fingerprint Art</div>
         <h1 class="brand">Fingerprint&nbsp;Art</h1>
       </div>
       <div class="stamp-mark"><img src="/static/sello.png" alt=""></div>
     </div>
 
-    <p class="tagline">
+    <p class="tagline" data-i18n="tagline">
       Convierte una fotografía en una obra compuesta por huellas dactilares.
       Sube la imagen, define la ficha técnica y genera el mosaico listo para imprimir.
     </p>
 
     {% if error %}
-      <div class="error-banner">⚠ {{ error }}</div>
+      <div class="error-banner"><span data-i18n="{{ error }}">⚠ {{ error_msg }}</span></div>
     {% endif %}
 
     <form class="card" action="/generar" method="post" enctype="multipart/form-data" id="form-generar">
       <div class="card-inner">
 
         <label class="dropzone" id="dropzone" for="foto">
-          <div class="dz-title">📎 Adjuntar fotografía (JPG o PNG)</div>
-          <div class="dz-file" id="dz-file-name">Ningún archivo seleccionado</div>
+          <div class="dz-title" data-i18n="dz_title">📎 Adjuntar fotografía (JPG o PNG)</div>
+          <div class="dz-file" id="dz-file-name" data-i18n="no_file">Ningún archivo seleccionado</div>
         </label>
         <input type="file" id="foto" name="foto" accept=".jpg,.jpeg,.png" required style="display:none">
 
         <div class="field-grid">
 
           <div class="field span-2">
-            <label>Modo de color</label>
+            <label data-i18n="label_modo">Modo de color</label>
             <div class="radio-row" id="radio-modo">
-              <label class="radio-box checked"><input type="radio" name="modo" value="color" checked>Color</label>
-              <label class="radio-box"><input type="radio" name="modo" value="grayscale">Escala de grises</label>
-              <label class="radio-box"><input type="radio" name="modo" value="bw">Blanco y negro</label>
+              <label class="radio-box checked"><input type="radio" name="modo" value="color" checked><span data-i18n="modo_color">Color</span></label>
+              <label class="radio-box"><input type="radio" name="modo" value="grayscale"><span data-i18n="modo_gray">Escala de grises</span></label>
+              <label class="radio-box"><input type="radio" name="modo" value="bw"><span data-i18n="modo_bw">Blanco y negro</span></label>
             </div>
           </div>
 
           <div class="field span-2">
-            <label>Rotación de huellas</label>
+            <label data-i18n="label_rotacion">Rotación de huellas</label>
             <div class="radio-row" id="radio-rotacion">
-              <label class="radio-box checked"><input type="radio" name="rotacion" value="flujo" checked>Por flujo de la imagen (recomendado)</label>
-              <label class="radio-box"><input type="radio" name="rotacion" value="aleatoria">Aleatoria</label>
+              <label class="radio-box checked"><input type="radio" name="rotacion" value="flujo" checked><span data-i18n="rot_flujo">Por flujo de la imagen (recomendado)</span></label>
+              <label class="radio-box"><input type="radio" name="rotacion" value="aleatoria"><span data-i18n="rot_random">Aleatoria</span></label>
             </div>
           </div>
 
           <div class="field">
-            <label for="grid">Cuadrícula (N × N)</label>
+            <label for="grid" data-i18n="label_grid">Cuadrícula (N × N)</label>
             <input type="number" id="grid" name="grid" value="45" min="15" max="90">
-            <div class="hint">Más celdas = más detalle, más tiempo de producción.</div>
+            <div class="hint" data-i18n="hint_grid">Más celdas = más detalle, más tiempo de producción.</div>
           </div>
 
           <div class="field">
-            <label for="tonos">Número de tonos</label>
+            <label for="tonos" data-i18n="label_tonos">Número de tonos</label>
             <input type="number" id="tonos" name="tonos" value="12" min="2" max="24">
-            <div class="hint">Colores/tonos distintos de huella a usar.</div>
+            <div class="hint" data-i18n="hint_tonos">Colores/tonos distintos de huella a usar.</div>
           </div>
 
           <div class="field span-2">
-            <label for="tamano_mm">Tamaño final del cuadro (mm)</label>
+            <label for="tamano_mm" data-i18n="label_size">Tamaño final del cuadro (mm)</label>
             <input type="number" id="tamano_mm" name="tamano_mm" value="250" min="50" max="1000">
           </div>
 
         </div>
 
-        <button type="submit" class="btn-stamp" id="btn-generar">Generar composición →</button>
+        <button type="submit" class="btn-stamp" id="btn-generar" data-i18n="btn_generar">Generar composición →</button>
       </div>
     </form>
 
     <footer class="note">
-      MOTOR: fingerprint-mosaic-engine v3 · Rotación por campo de orientación (Sobel + promedio de ángulo doble)<br>
-      Proceso 100% determinista — la misma foto y configuración siempre produce el mismo resultado.
+      <span data-i18n="footer_engine">MOTOR: fingerprint-mosaic-engine v3 · Rotación por campo de orientación (Sobel + promedio de ángulo doble)</span><br>
+      <span data-i18n="footer_determinista">Proceso 100% determinista — la misma foto y configuración siempre produce el mismo resultado.</span>
     </footer>
   </div>
 
   <script>
     const input = document.getElementById('foto');
     const fileName = document.getElementById('dz-file-name');
-    input.addEventListener('change', () => {
-      fileName.textContent = input.files.length ? input.files[0].name : 'Ningún archivo seleccionado';
-    });
+
+    function refreshFileName() {
+      if (input.files.length) {
+        fileName.textContent = input.files[0].name;
+        fileName.dataset.hasFile = "1";
+      } else {
+        delete fileName.dataset.hasFile;
+        fileName.textContent = i18n.t('no_file');
+      }
+    }
+    input.addEventListener('change', refreshFileName);
+    i18n.onChange(refreshFileName);
 
     document.querySelectorAll('.radio-row').forEach(row => {
       row.querySelectorAll('.radio-box').forEach(box => {
@@ -103,7 +118,8 @@
 
     document.getElementById('form-generar').addEventListener('submit', () => {
       const btn = document.getElementById('btn-generar');
-      btn.textContent = 'Procesando… (puede tardar un minuto)';
+      btn.removeAttribute('data-i18n');   // congelar el texto de "procesando"
+      btn.textContent = i18n.t('processing');
       btn.disabled = true;
     });
   </script>

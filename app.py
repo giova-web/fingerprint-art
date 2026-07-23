@@ -38,6 +38,14 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 EXTENSIONES_VALIDAS = {".jpg", ".jpeg", ".png"}
 
+# Mensajes de error: se pasan como código i18n + texto de respaldo en español
+# (por si el JavaScript no llegara a cargar). El selector de idioma del
+# navegador los traduce del lado del cliente.
+ERRORES = {
+    "err_no_file": "Sube una fotografía para continuar.",
+    "err_bad_format": "Formato no soportado. Usa JPG o PNG.",
+}
+
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024  # 25 MB
 
@@ -51,11 +59,11 @@ def index():
 def generar():
     archivo = request.files.get("foto")
     if not archivo or archivo.filename == "":
-        return render_template("index.html", error="Sube una fotografía para continuar.")
+        return render_template("index.html", error="err_no_file", error_msg=ERRORES["err_no_file"])
 
     ext = os.path.splitext(archivo.filename)[1].lower()
     if ext not in EXTENSIONES_VALIDAS:
-        return render_template("index.html", error="Formato no soportado. Usa JPG o PNG.")
+        return render_template("index.html", error="err_bad_format", error_msg=ERRORES["err_bad_format"])
 
     modo = request.form.get("modo", "color")
     grid = int(request.form.get("grid", 45))
